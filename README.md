@@ -8,17 +8,21 @@ A software engineering portfolio showcasing full-stack systems, applied cybersec
 
 Panvee Naidu is a Computer Science and Engineering undergraduate specialising in Cybersecurity at SRM University-AP, with expected graduation in May 2027. His experience includes an eight-week Salesforce Developer internship program with SmartBridge, working with Apex and Lightning Web Components.
 
-## Selected projects
+## Featured projects
 
 | Project | Focus | Technology |
 | --- | --- | --- |
-| [AeroChat](https://github.com/panvenaidu/aero-chat-realtime) | Local four-service Docker Compose orchestration for a real-time chat application. The repository publishes the infrastructure; application source is private. | Docker Compose, Node.js, Socket.IO, PostgreSQL, Redis |
+| [Valorix](https://github.com/panvenaidu/valorix) | VALORANT companion with a searchable game catalog, manual match logging and performance trends. [Try the live site](https://playvalorix.vercel.app/). | Next.js, React, TypeScript, Tailwind CSS |
+| [Aurum](https://github.com/panvenaidu/aurum-hotel-management) | Multi-tenant hotel management with separate platform admin, hotel admin and guest portals, role-based access and commission calculation. | FastAPI, React, TypeScript, JWT |
+| [PKCS#11 Authentication](https://github.com/panvenaidu/pkcs11-otp-authentication) | Hotel booking prototype with one-time-password authentication using a simulated SoftHSM cryptographic token. | C, PKCS#11, SoftHSM, MySQL, PHP |
+
+## Additional projects
+
+| Project | Focus | Technology |
+| --- | --- | --- |
 | [Smart Home Automation](https://github.com/panvee/Home-Automation-Using-Voice-Command) | Voice and dashboard control with MQTT messaging, a REST bridge and energy monitoring. Devices are simulated. | Python, MQTT, REST |
-| [PKCS#11 Authentication](https://github.com/panvenaidu/pkcs11-otp-authentication) | One-time-password authentication using a simulated SoftHSM cryptographic token. | C, PKCS#11, SoftHSM, MySQL |
-| [Valorix](https://github.com/panvenaidu/valorix) | VALORANT analytics interface with custom charts and a typed data layer. The [live preview](https://playvalorix.vercel.app/) uses sample data pending Riot API approval. | Next.js, React, TypeScript, Tailwind CSS |
+| [AeroChat](https://github.com/panvenaidu/aero-chat-realtime) | Local four-service Docker Compose orchestration for a real-time chat application. The repository publishes the infrastructure; application source is private. | Docker Compose, Node.js, Socket.IO, PostgreSQL, Redis |
 | [Crowd Detection](https://github.com/panvee/crowd-detect-ai) | Detects people, groups nearby detections and logs sustained crowd events to CSV. | YOLOv8, OpenCV |
-| [Aurum](https://github.com/panvenaidu/aurum-hotel-management) | Multi-tenant hotel management with role-based portals and commission calculation. | FastAPI, React, JWT |
-| [SoftSell](https://github.com/panvee/SoftSell-Software-License-Marketplace) | Responsive software-licence marketplace concept with a validated enquiry form and scripted chat. | React, Vite, Tailwind CSS |
 
 The [portfolio](https://panveedev.vercel.app/) includes six case studies, a résumé and eight credential documents.
 
