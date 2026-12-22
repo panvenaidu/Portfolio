@@ -12,56 +12,11 @@ Panvee Naidu is a Computer Science and Engineering undergraduate specialising in
 
 | Project | Focus | Technology |
 | --- | --- | --- |
+| [Nivo](https://github.com/panvenaidu/Nivo) | Native macOS app launcher with a full-screen app grid, search, folders and optional trackpad gestures. [Download the latest release](https://github.com/panvenaidu/Nivo/releases/latest). | Swift, SwiftUI, AppKit |
+| [Multimodal Fake News Detection](https://github.com/panvenaidu/Fake-News-Detection) | UROP research comparing text, image and multimodal classifiers on Fakeddit. BERT + DeiT III achieved 90.73% held-out six-class test accuracy and 0.8616 Macro-F1. [Research website](https://urop-research-project.vercel.app/). | Python, BERT, DeiT III |
 | [Valorix](https://github.com/panvenaidu/valorix) | VALORANT companion with a searchable game catalog, manual match logging and performance trends. [Try the live site](https://playvalorix.vercel.app/). | Next.js, React, TypeScript, Tailwind CSS |
 | [Aurum](https://github.com/panvenaidu/aurum-hotel-management) | Multi-tenant hotel management with separate platform admin, hotel admin and guest portals, role-based access and commission calculation. | FastAPI, React, TypeScript, JWT |
 | [PKCS#11 Authentication](https://github.com/panvenaidu/pkcs11-otp-authentication) | Hotel booking prototype with one-time-password authentication using a simulated SoftHSM cryptographic token. | C, PKCS#11, SoftHSM, MySQL, PHP |
-
-## Additional projects
-
-| Project | Focus | Technology |
-| --- | --- | --- |
-| [Smart Home Automation](https://github.com/panvee/Home-Automation-Using-Voice-Command) | Voice and dashboard control with MQTT messaging, a REST bridge and energy monitoring. Devices are simulated. | Python, MQTT, REST |
-| [AeroChat](https://github.com/panvenaidu/aero-chat-realtime) | Local four-service Docker Compose orchestration for a real-time chat application. The repository publishes the infrastructure; application source is private. | Docker Compose, Node.js, Socket.IO, PostgreSQL, Redis |
-| [Crowd Detection](https://github.com/panvee/crowd-detect-ai) | Detects people, groups nearby detections and logs sustained crowd events to CSV. | YOLOv8, OpenCV |
-
-The [portfolio](https://panveedev.vercel.app/) includes six case studies, a résumé and eight credential documents.
-
-## Portfolio development
-
-The site uses Vite, HTML, CSS and JavaScript. Workroom is the homepage, with a project gallery, a compact Desk view and accessible native links to case studies. The site supports reduced motion and reading without JavaScript.
-
-### Run locally
-
-Use Node.js 20.19+ or 22.12+.
-
-```sh
-npm ci
-npm run dev
-```
-
-Open http://127.0.0.1:5173/.
-
-To build and preview the production site
-
-```sh
-npm run build
-npm run check
-npm run preview
-```
-
-Open http://127.0.0.1:4173/. On macOS, `Start Portfolio.command` also builds and starts the preview.
-
-### Project structure
-
-- `index.html` — Workroom homepage
-- `projects/` — project case studies and shared styles
-- `src/` — layout, interaction and motion code
-- `assets/` — site artwork and favicon
-- `Certs/` — credential documents
-- `scripts/check.mjs` — production content and link checks
-- `scrollcraft/builds/workroom/` — design brief, project facts and verification notes
-
-Vercel builds with `npm run build` and serves `dist/` using the configuration in `vercel.json`.
 
 ## Contact
 
