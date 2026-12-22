@@ -1,21 +1,64 @@
-# Panvee Naidu | Workroom
+# Panvee Naidu | Portfolio
 
-Workroom is the only portfolio. The approved design, portrait, seven projects, six case studies, eight credentials and résumé are preserved. All earlier core previews, their source/artwork and unused animation dependencies have been removed from the project.
+A software engineering portfolio showcasing full-stack systems, applied cybersecurity, computer vision and product interfaces.
 
-Open **http://127.0.0.1:4173/** while the preview server runs. The previous `/scrollcraft.html` review URL redirects here. Restart with `Start Portfolio.command`, or:
+**[Visit the live portfolio](https://panveedev.vercel.app/)** · [View résumé](./Panvee_Naidu_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/panvee-naidu-8a6430291/) · [GitHub](https://github.com/panvenaidu)
+
+## About
+
+Panvee Naidu is a Computer Science and Engineering undergraduate specialising in Cybersecurity at SRM University-AP, with expected graduation in May 2027. His experience includes an eight-week Salesforce Developer internship program with SmartBridge, working with Apex and Lightning Web Components.
+
+## Selected projects
+
+| Project | Focus | Technology |
+| --- | --- | --- |
+| [AeroChat](https://github.com/panvenaidu/aero-chat-realtime) | Local four-service Docker Compose orchestration for a real-time chat application. The repository publishes the infrastructure; application source is private. | Docker Compose, Node.js, Socket.IO, PostgreSQL, Redis |
+| [Smart Home Automation](https://github.com/panvee/Home-Automation-Using-Voice-Command) | Voice and dashboard control with MQTT messaging, a REST bridge and energy monitoring. Devices are simulated. | Python, MQTT, REST |
+| [PKCS#11 Authentication](https://github.com/panvenaidu/pkcs11-otp-authentication) | One-time-password authentication using a simulated SoftHSM cryptographic token. | C, PKCS#11, SoftHSM, MySQL |
+| [Valorix](https://github.com/panvenaidu/valorix) | VALORANT analytics interface with custom charts and a typed data layer. The [live preview](https://playvalorix.vercel.app/) uses sample data pending Riot API approval. | Next.js, React, TypeScript, Tailwind CSS |
+| [Crowd Detection](https://github.com/panvee/crowd-detect-ai) | Detects people, groups nearby detections and logs sustained crowd events to CSV. | YOLOv8, OpenCV |
+| [Aurum](https://github.com/panvenaidu/aurum-hotel-management) | Multi-tenant hotel management with role-based portals and commission calculation. | FastAPI, React, JWT |
+| [SoftSell](https://github.com/panvee/SoftSell-Software-License-Marketplace) | Responsive software-licence marketplace concept with a validated enquiry form and scripted chat. | React, Vite, Tailwind CSS |
+
+The [portfolio](https://panveedev.vercel.app/) includes six case studies, a résumé and eight credential documents.
+
+## Portfolio development
+
+The site uses Vite, HTML, CSS and JavaScript. Workroom is the homepage, with a project gallery, a compact Desk view and accessible native links to case studies. The site supports reduced motion and reading without JavaScript.
+
+### Run locally
+
+Use Node.js 20.19+ or 22.12+.
 
 ```sh
 npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5173/.
+
+To build and preview the production site
+
+```sh
 npm run build
+npm run check
 npm run preview
 ```
 
-Development: `npm run dev` at http://127.0.0.1:5173. Use Node 20.19+ or 22.12+.
+Open http://127.0.0.1:4173/. On macOS, `Start Portfolio.command` also builds and starts the preview.
 
-`index.html` is the approved Workroom page. `src/workroom.css` and `src/workroom.js` provide its existing layout, project gallery, Desk view and restrained motion. `src/vendor/scrollcraft.*` is the unchanged skill engine. Case studies use native links and the same Workroom theme by default, including without scripts.
+### Project structure
 
-`scrollcraft/builds/workroom/` contains the original brief, factual content and visual verification. Historical fingerprints remain an append-only record, not selectable website versions. Recovery archives are outside outputs, in the task's `work/` folder.
+- `index.html` — Workroom homepage
+- `projects/` — project case studies and shared styles
+- `src/` — layout, interaction and motion code
+- `assets/` — site artwork and favicon
+- `Certs/` — credential documents
+- `scripts/check.mjs` — production content and link checks
+- `scrollcraft/builds/workroom/` — design brief, project facts and verification notes
 
-Run `npm run build` and `npm run check` before publishing.
+Vercel builds with `npm run build` and serves `dist/` using the configuration in `vercel.json`.
 
-Production target: [panveedev.vercel.app](https://panveedev.vercel.app), the existing `panveedev` Vercel project in `panvenaidus-projects`. Source: [panvenaidu/Portfolio](https://github.com/panvenaidu/Portfolio), production branch `main`. Vercel uses the Vite build and `dist` output configured in `vercel.json`. Credentials, local build output and browser verification captures are excluded from Git.
+## Contact
+
+For software engineering opportunities, email [panveenaidu5@gmail.com](mailto:panveenaidu5@gmail.com).
