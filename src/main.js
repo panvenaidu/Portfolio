@@ -87,10 +87,10 @@ document.fonts.load('800 100px "Anek Latin Variable"').then(() => {
 
 /* Each project demo loads just before it scrolls into view. */
 const demos = {
+  nivo: () => import('./demos/nivo.js'),
   news: () => import('./demos/news.js'),
   house: () => import('./demos/house.js'),
   valorix: () => import('./demos/valorix.js'),
-  otp: () => import('./demos/otp.js'),
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 document.querySelectorAll('[data-demo]').forEach(host => {
