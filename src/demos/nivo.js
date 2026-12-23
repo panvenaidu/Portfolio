@@ -165,7 +165,7 @@ export default function mount(host) {
     el.animate(frames, { easing: 'cubic-bezier(.2,.8,.2,1)', ...options, duration: calm.matches ? 1 : options.duration })
 
   /* ---------- Nivo ---------- */
-  const picture = app => `<img src="${app.icon}" alt="" draggable="false" />`
+  const picture = app => `<img src="${app.icon}" alt="" draggable="false" loading="lazy" />`
   function tile(item) {
     const button = document.createElement('button')
     button.type = 'button'

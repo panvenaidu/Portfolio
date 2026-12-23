@@ -85,7 +85,7 @@ document.fonts.load('800 100px "Anek Latin Variable"').then(() => {
   document.querySelectorAll('[data-flex]').forEach(flexType)
 })
 
-/* Each project demo loads just before it scrolls into view. */
+/* Project demos. Each one loads once, either when it gets close or when the page is idle. */
 const demos = {
   nivo: () => import('./demos/nivo.js'),
   news: () => import('./demos/news.js'),
@@ -93,9 +93,10 @@ const demos = {
   valorix: () => import('./demos/valorix.js'),
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-document.querySelectorAll('[data-demo]').forEach(host => {
-  once(host, async () => {
-    const { default: mount } = await demos[host.dataset.demo]()
+const hosts = [...document.querySelectorAll('[data-demo]')]
+const loading = new Map()
+function load(host) {
+  if (!loading.has(host)) loading.set(host, demos[host.dataset.demo]().then(({ default: mount }) => {
     const intro = mount(host)
     let touched = false
     const stop = () => { touched = true }
@@ -104,5 +105,34 @@ document.querySelectorAll('[data-demo]').forEach(host => {
     host.addEventListener('change', stop, { once: true })
     // The opening move shows that the demo is live. It gives way to the visitor.
     once(host, () => { if (!touched) intro({ still, touched: () => touched }) }, { threshold: 0.25 })
-  }, { rootMargin: '800px' })
+  }))
+  return loading.get(host)
+}
+hosts.forEach(host => once(host, () => load(host), { rootMargin: '800px' }))
+
+/* Demos make the page taller. Load them all early, and before any jump to a
+   section, so nothing moves while someone is scrolling. */
+const loadAll = () => Promise.allSettled(hosts.map(load))
+const whenIdle = window.requestIdleCallback ?? (run => setTimeout(run, 200))
+if (document.readyState === 'complete') whenIdle(loadAll)
+else addEventListener('load', () => whenIdle(loadAll), { once: true })
+
+const section = hash => hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)))
+document.addEventListener('click', async event => {
+  const link = event.target.closest('a[href*="#"]')
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (link.origin !== location.origin || link.pathname !== location.pathname) return
+  const target = section(link.hash)
+  if (!target || link.matches('.skip')) return
+  event.preventDefault()
+  await loadAll()
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+  target.scrollIntoView()
 })
+// Arriving at a section from another page: settle on it once the page has its full height.
+if (section(location.hash)) {
+  let moved = false
+  const move = () => { moved = true }
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, move, { once: true, passive: true })
+  loadAll().then(() => { if (!moved) section(location.hash)?.scrollIntoView({ behavior: 'instant' }) })
+}
