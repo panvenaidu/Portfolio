@@ -2,7 +2,7 @@
 
 A software engineering portfolio showcasing full-stack systems, applied cybersecurity, computer vision and product interfaces.
 
-**[Visit the live portfolio](https://panveedev.vercel.app/)** · [View résumé](./Panvee_Naidu_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/panvee-naidu-8a6430291/) · [GitHub](https://github.com/panvenaidu)
+**[Visit the live portfolio](https://panveedev.vercel.app/)** · [View résumé](./public/Panvee_Naidu_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/panvee-naidu-8a6430291/) · [GitHub](https://github.com/panvenaidu)
 
 ## About
 

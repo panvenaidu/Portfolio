@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Multimodal Fake News Detection, by Panvee Naidu</title>
+    <meta name="description" content="Our SRM University–AP team tested whether combining a post’s title and image improves six-class classification on Fakeddit." />
+    <meta property="og:title" content="Multimodal Fake News Detection, by Panvee Naidu" />
+    <meta property="og:description" content="Our SRM University–AP team tested whether combining a post’s title and image improves six-class classification on Fakeddit." />
+    <!-- @head -->
+  </head>
+  <body class="case">
+    <!-- @header -->
+    <main id="main">
+      <div class="panel news case-top">
+        <div class="wrap">
+          <h1>Multimodal Fake News Detection</h1>
+          <p class="case-lede">Our SRM University–AP team tested whether combining a post’s title and image improves six-class classification on Fakeddit.</p>
+          <div class="links">
+            <a class="button" href="https://github.com/panvenaidu/Fake-News-Detection" target="_blank" rel="noopener">Repository</a>
+            <a href="https://urop-research-project.vercel.app/" target="_blank" rel="noopener">Research site</a>
+          </div>
+          <div data-demo="news"></div>
+        </div>
+      </div>
+      <div class="wrap case-body">
+        <dl class="facts">
+          <div><dt>Study</dt><dd>Five models</dd></div>
+          <div><dt>Test samples</dt><dd>59,270</dd></div>
+          <div><dt>Test accuracy</dt><dd>90.73%</dd></div>
+          <div><dt>Macro-F1</dt><dd>0.8616</dd></div>
+        </dl>
+        <section>
+          <h2>Research question</h2>
+          <p>Can the image add information that the title misses? We compared a text model, two image models and two multimodal models on six Fakeddit labels.</p>
+        </section>
+        <section>
+          <h2>Evaluation</h2>
+          <p>We selected epoch four using validation accuracy, froze the checkpoint and evaluated it on the held-out test split. The title-only run used 59,319 examples. The four image-based runs used the same 59,270 examples with readable images.</p>
+        </section>
+        <section>
+          <h2>Results</h2>
+          <p>BERT with DeiT III achieved 90.73% test accuracy, up 2.58 percentage points from BERT with ResNet-50 on the same cohort. Macro-F1 was 0.8616, giving equal weight to each class. These scores measure benchmark classification. Verifying a real-world claim still requires independent evidence.</p>
+        </section>
+        <table>
+          <caption>Held-out test results for all five runs</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BERT + DeiT III</th><td>Title and image</td><td>90.73%</td><td>0.8616</td></tr>
+            <tr><th scope="row">BERT + ResNet-50</th><td>Title and image</td><td>88.15%</td><td>0.8264</td></tr>
+            <tr><th scope="row">DeiT III</th><td>Image</td><td>83.13%</td><td>0.7131</td></tr>
+            <tr><th scope="row">BERT</th><td>Title</td><td>82.39%</td><td>0.7746</td></tr>
+            <tr><th scope="row">ResNet-50</th><td>Image</td><td>81.16%</td><td>0.6618</td></tr>
+          </tbody>
+        </table>
+        <section>
+          <h2>Stack</h2>
+          <p>PyTorch, BERT, DeiT III, ResNet-50</p>
+        </section>
+      </div>
+      <a class="panel house next" href="/projects/smart-home-automation.html">
+        <span class="wrap"><span>Next project</span><strong>Smart Home Automation</strong></span>
+      </a>
+    </main>
+    <!-- @contact -->
+  </body>
+</html>
