@@ -134,5 +134,6 @@ if (section(location.hash)) {
   let moved = false
   const move = () => { moved = true }
   for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, move, { once: true, passive: true })
-  loadAll().then(() => { if (!moved) section(location.hash)?.scrollIntoView({ behavior: 'instant' }) })
+  const font = document.fonts.load('400 1em "Anek Latin Variable"')
+  Promise.allSettled([loadAll(), font]).then(() => new Promise(requestAnimationFrame)).then(() => { if (!moved) section(location.hash)?.scrollIntoView({ behavior: 'instant' }) })
 }
