@@ -12,6 +12,11 @@
       "source": "/projects/pkcs11-otp.html",
       "destination": "/#work",
       "permanent": false
+    },
+    {
+      "source": "/SmartHome.zip",
+      "destination": "https://github.com/panvenaidu/smart-home-mqtt",
+      "permanent": false
     }
   ]
 }

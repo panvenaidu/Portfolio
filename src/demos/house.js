@@ -1,4 +1,4 @@
-// The same nine devices, topics and wattages as 0_mqtt_simulator.py in SmartHome.zip
+// The same nine devices, topics and wattages as 0_mqtt_simulator.py in panvenaidu/smart-home-mqtt
 const DEVICES = {
   'living room light': { type: 'light', on: false, watts: 18, alias: /living( room)? (light|lamp)/ },
   'kitchen light': { type: 'light', on: false, watts: 15, alias: /kitchen (light|lamp)/ },
