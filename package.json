@@ -1,19 +1,16 @@
 {
   "name": "panvee-portfolio",
-  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "check": "node scripts/check.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.0",
-    "@fontsource-variable/public-sans": "^5.3.0"
+    "@fontsource-variable/anek-latin": "^5.3.1"
   },
   "devDependencies": {
-    "vite": "^7.1.9"
+    "vite": "^7.3.8"
   }
 }

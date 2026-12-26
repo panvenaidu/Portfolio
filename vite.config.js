@@ -1,8 +1,26 @@
-import { defineConfig } from 'vite';
-import { readdirSync, cpSync, existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { defineConfig } from 'vite'
+import { readFileSync, readdirSync } from 'node:fs'
+
+// <!-- @name --> in any page is replaced with partials/name.html.
+const partials = {
+  name: 'partials',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: html =>
+      html.replace(/<!-- @([\w-]+) -->/g, (_, name) => readFileSync(`partials/${name}.html`, 'utf8')),
+  },
+  handleHotUpdate({ file, server }) {
+    if (file.includes('/partials/')) server.ws.send({ type: 'full-reload' })
+  },
+}
+
 export default defineConfig({
-  build: { rollupOptions: { input: { main: resolve('index.html'), workroom: resolve('scrollcraft.html'), ...Object.fromEntries(readdirSync('projects').filter(f => f.endsWith('.html')).map(f => [f.replace('.html',''), resolve('projects',f)])) } }, chunkSizeWarningLimit: 600 },
-  plugins: [{ name: 'portfolio-documents', closeBundle() { for (const path of ['Certs','Panvee_Naidu_Resume.pdf']) if(existsSync(path)) cpSync(path,`dist/${path}`,{recursive:true}); } }],
-  server: {port:5173,strictPort:true}, preview: {port:4173,strictPort:true}
-});
+  plugins: [partials],
+  server: { host: 'localhost', port: 5173 },
+  preview: { host: 'localhost', port: 4173 },
+  build: {
+    rollupOptions: {
+      input: ['index.html', ...readdirSync('projects').map(name => `projects/${name}`)],
+    },
+  },
+})

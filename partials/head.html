@@ -1,0 +1,27 @@
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#cf210f" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panvee Naidu" />
+    <meta property="og:image" content="https://panveedev.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // A refresh always starts at the top. Links and the back button keep their place.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        history.scrollRestoration = 'manual'
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+        const toTop = () => scrollTo({ top: 0, behavior: 'instant' })
+        toTop()
+        addEventListener('pageshow', () => requestAnimationFrame(toTop), { once: true })
+        addEventListener('pagehide', () => { history.scrollRestoration = 'auto' })
+      }
+    </script>
+    <script>
+      try {
+        const saved = localStorage.getItem('pn-theme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>

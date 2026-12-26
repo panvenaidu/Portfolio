@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nivo, by Panvee Naidu</title>
+    <meta name="description" content="I missed Launchpad after macOS Tahoe replaced it, so I built a full-screen app launcher that brings back the grid and the four-finger pinch." />
+    <meta property="og:title" content="Nivo, by Panvee Naidu" />
+    <meta property="og:description" content="I missed Launchpad after macOS Tahoe replaced it, so I built a full-screen app launcher that brings back the grid and the four-finger pinch." />
+    <!-- @head -->
+  </head>
+  <body class="case">
+    <!-- @header -->
+    <main id="main">
+      <div class="panel nivo case-top">
+        <div class="wrap">
+          <h1>Nivo</h1>
+          <p class="case-lede">I missed Launchpad after macOS Tahoe replaced it, so I built a full-screen app launcher that brings back the grid and the four-finger pinch.</p>
+          <div class="links">
+            <a class="button" href="https://github.com/panvenaidu/Nivo/releases/latest" target="_blank" rel="noopener">Download for Mac</a>
+            <a href="https://github.com/panvenaidu/Nivo" target="_blank" rel="noopener">Repository</a>
+          </div>
+          <div data-demo="nivo"></div>
+        </div>
+      </div>
+      <div class="wrap case-body">
+        <dl class="facts">
+          <div><dt>Platform</dt><dd>macOS 26+</dd></div>
+          <div><dt>Language</dt><dd>Swift</dd></div>
+          <div><dt>Dependencies</dt><dd>None</dd></div>
+          <div><dt>Unit tests</dt><dd>49</dd></div>
+        </dl>
+        <section>
+          <h2>Opening with a pinch</h2>
+          <p>The grid moves with your fingers. You can pinch slowly, hold, reverse or flick, and the launcher commits or backs out when you lift. Each touch frame is discarded as soon as the gesture is read. Pinch is optional and off by default, because it relies on a private macOS interface that Apple could change.</p>
+        </section>
+        <section>
+          <h2>Search that forgives</h2>
+          <p>Search ranks exact names first, then prefixes, initials and words inside a name. If nothing matches, it allows for a typo or two, including swapped letters. Apps you open often from Nivo move up the results.</p>
+        </section>
+        <section>
+          <h2>Folders that name themselves</h2>
+          <p>Drop one app on another and Nivo suggests a name from the categories of what’s inside. Chess and another game become Games. If you rename a folder, your name stays.</p>
+        </section>
+        <section>
+          <h2>Private by design</h2>
+          <p>Nivo works offline without an account. Your layout stays in one file that only your macOS account can read. If that file is ever damaged, Nivo saves a recovery copy before starting again.</p>
+        </section>
+        <section>
+          <h2>Limits and credit</h2>
+          <p>The download isn’t notarized by Apple yet, so macOS shows a warning the first time you open it. I used Starbow’s public demo and FAQ as a feature reference. Nivo’s code, branding and icon are original.</p>
+        </section>
+        <figure>
+          <img src="/assets/nivo-preview.webp" width="1550" height="1003" loading="lazy" alt="Nivo open on a Mac, with a search field above a seven by five grid of apps and folders" />
+          <figcaption>Nivo on macOS, with its standard seven by five grid.</figcaption>
+        </figure>
+        <section>
+          <h2>Stack</h2>
+          <p>Swift, SwiftUI, AppKit</p>
+        </section>
+      </div>
+      <a class="panel valorix next" href="/projects/valorix.html">
+        <span class="wrap"><span>Next project</span><strong>Valorix</strong></span>
+      </a>
+    </main>
+    <!-- @contact -->
+  </body>
+</html>
